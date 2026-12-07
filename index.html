@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ryn 💖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            transition: background 0.8s ease;
+        }
+
+        /* --- PAGE 1 STYLES --- */
+        #page1 {
+            background: white;
+            padding: 35px 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .cat-meme {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 26px;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            font-size: 18px;
+            padding: 14px 30px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            z-index: 20;
+        }
+
+        #yesBtn:hover {
+            background-color: #e01e48;
+        }
+
+        #noBtn {
+            background-color: #e9ecef;
+            color: #495057;
+            font-size: 18px;
+            padding: 14px 30px;
+            z-index: 15;
+        }
+
+        /* --- PAGE 2 STYLES --- */
+        #page2 {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .celebration-text {
+            color: #ff8fa3;
+            font-size: clamp(22px, 4vw, 36px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.8);
+            animation: bounce 1.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: THE QUESTION -->
+    <div id="page1">
+        <!-- Cute pleading cat meme GIF -->
+        <img class="cat-meme" src="https://giphy.com" alt="Cute Cat Meme">
+        <h1>Ryn, would you be my "late" Valentine? 🥺💖</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: 3D SPINNING ASCII LILY BOUQUET -->
+    <div id="page2">
+        <canvas id="asciiCanvas"></canvas>
+        <div class="celebration-text">YEYEYEYEY RYN IS NOW MY VALENTINE!</div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+
+        let noClickCount = 0;
+        let yesFontSize = 18;
+        let yesPadV = 14;
+        let yesPadH = 30;
+
+        const noMessages = [
+            "No",
+            "Are you sure?",
+            "Ryn pleaseee 🥺",
+            "Think again!",
+            "Don't do this to me 😭",
+            "I'll buy you food!",
+            "Last chance!",
+            "Okay you have no choice now"
+        ];
+
+        // Grow the Yes button every time No is clicked
+        noBtn.addEventListener('click', () => {
+            noClickCount++;
+
+            // Update No button text
+            if (noClickCount < noMessages.length) {
+                noBtn.textContent = noMessages[noClickCount];
+            }
+
+            // Exponentially grow Yes button
+            yesFontSize *= 1.48;
+            yesPadV *= 1.42;
+            yesPadH *= 1.42;
+
+            yesBtn.style.fontSize = `${yesFontSize}px`;
+            yesBtn.style.padding = `${yesPadV}px ${yesPadH}px`;
+
+            // Once Yes button is huge, cover the entire screen so No cannot be clicked
+            if (noClickCount >= 7) {
+                yesBtn.style.position = 'fixed';
+                yesBtn.style.top = '0';
+                yesBtn.style.left = '0';
+                yesBtn.style.width = '100vw';
+                yesBtn.style.height = '100vh';
+                yesBtn.style.borderRadius = '0';
+                yesBtn.style.display = 'flex';
+                yesBtn.style.justifyContent = 'center';
+                yesBtn.style.alignItems = 'center';
+                yesBtn.style.zIndex = '9999';
+                yesBtn.textContent = 'YES 💖';
+                noBtn.style.display = 'none';
+            }
+        });
+
+        // Transition to Page 2
+        yesBtn.addEventListener('click', () => {
+            page1.style.display = 'none';
+            document.body.style.background = '#120810';
+            page2.style.display = 'flex';
+            start3DAsciiBouquet();
+        });
+
+        // --- 3D ASCII LILY BOUQUET ENGINE ---
+        function start3DAsciiBouquet() {
+            const canvas = document.getElementById('asciiCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const cols = 100;
+            const rows = 58;
+            const charW = 8;
+            const charH = 13;
+
+            canvas.width = cols * charW;
+            canvas.height = rows * charH;
+
+            // Generate 3D point cloud for a stacked bouquet of lilies
+            const points = [];
+
+            function addLily(cx, cy, cz, scale, tiltX, tiltZ) {
+                const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+                const cosZ = Math.cos(tiltZ), sinZ = Math.sin(tiltZ);
+
+                function pushRotated(x, y, z, char, color) {
+                    // Tilt X
+                    let y1 = y * cosX - z * sinX;
+                    let z1 = y * sinX + z * cosX;
+                    // Tilt Z
+                    let x2 = x * cosZ - y1 * sinZ;
+                    let y2 = x * sinZ + y1 * cosZ;
+
+                    points.push({
+                        x: cx + x2 * scale,
+                        y: cy + y2 * scale,
+                        z: cz + z1 * scale,
+                        char,
+                        color
+                    });
+                }
+
+                // 6 signature recurved lily petals
+                for (let p = 0; p < 6; p++) {
+                    const baseAngle = (p * Math.PI * 2) / 6;
+                    for (let r = 0.05; r <= 1.0; r += 0.06) {
+                        const width = Math.sin(r * Math.PI) * 0.34;
+                        for (let w = -width; w <= width; w += 0.06) {
+                            const angle = baseAngle + w;
+                            // Trumpet flare + outward curl at the tips
+                            const radius = Math.pow(r, 0.72) * 1.15;
+                            const height = Math.pow(r, 1.35) * 1.25 - Math.pow(r, 4) * 0.48;
+
+                            const lx = Math.cos(angle) * radius;
+                            const lz = Math.sin(angle) * radius;
+                            const ly = height;
+
+                            let ch = '@';
+                            let col = '#fff0f5'; // Soft white-pink petal
+
+                            if (r < 0.25) {
+                                ch = '*';
+                                col = '#d8f3dc'; // Lime-green throat
+                            } else if (Math.abs(w) < 0.05 && r < 0.85) {
+                                ch = ':';
+                                col = '#ff4d6d'; // Pink/red lily spots
+                            } else if (r > 0.85) {
+                                ch = '+';
+                                col = '#ffb3c6'; // Pink petal edge
+                            }
+
+                            pushRotated(lx, ly, lz, ch, col);
+                        }
+                    }
+                }
+
+                // 6 Stamens & Golden Anthers in the center
+                for (let s = 0; s < 6; s++) {
+                    const sAngle = (s * Math.PI * 2) / 6 + 0.25;
+                    for (let h = 0.1; h <= 1.1; h += 0.1) {
+                        const sx = Math.cos(sAngle) * (h * 0.28);
+                        const sz = Math.sin(sAngle) * (h * 0.28);
+                        const isTip = h > 0.9;
+                        pushRotated(sx, h, sz, isTip ? 'O' : '|', isTip ? '#ffb703' : '#9ef01a');
+                    }
+                }
+            }
+
+            // Stack 7 lilies into a dense, rounded bouquet
+            addLily(0, 1.45, 0, 1.05, 0, 0);               // Top center lily
+            addLily(-1.35, 0.95, 0.75, 0.95, 0.45, 0.45);  // Front-left
+            addLily(1.35, 0.95, 0.75, 0.95, 0.45, -0.45);  // Front-right
+            addLily(0, 0.85, 1.45, 0.95, 0.6, 0);          // Front-center
+            addLily(-1.25, 1.0, -0.85, 0.95, -0.45, 0.45); // Back-left
